@@ -1,31 +1,27 @@
 ---
 layout: home
-
 hero:
   name: Database Engineering
-  text: Fundamentals & cheatsheets
-  tagline: Free samples (syllabus + ACID). Deeper chapters are marked ★ — members only.
+  text: Can a transfer lose money?
+  tagline: Follow two balances through a rollback, read a query plan and watch two buyers compete for the last seat.
   actions:
     - theme: brand
-      text: Free samples
-      link: /fundamentals/02-acid
+      text: Start the free labs
+      link: /fundamentals/
     - theme: alt
-      text: GitHub
-      link: https://github.com/ardavanshamroshan/database-engineering-fundumentals
-
+      text: View SQL on GitHub
+      link: https://github.com/ardavanshamroshan/database-engineering-fundumentals/tree/main/docs-site/public/labs
 features:
-  - title: '<span class="home-badge home-badge--free">Free</span> Syllabus'
-    details: Path overview and course updates.
-    link: /fundamentals/
-  - title: '<span class="home-badge home-badge--free">Free</span> ACID'
-    details: Transactions and ACID as the public hook chapter.
+  - title: 01 · Transactions
+    details: Stop a transfer after one debit. Predict the total and verify it after rollback.
     link: /fundamentals/02-acid
-  - title: '<span class="home-badge home-badge--vip" title="Members only">★</span> Internals → engines'
-    details: Indexing, B-Tree, partitioning, sharding, concurrency, replication, engines — members only.
-  - title: '<span class="home-badge home-badge--vip" title="Members only">★</span> SQL & NoSQL cheatsheets'
-    details: PostgreSQL, MySQL, SQLite, Redis, MongoDB, Cassandra, ScyllaDB — members only.
+  - title: 02 · Indexes
+    details: Use EXPLAIN ANALYZE to compare two plans for the same 40 invoices.
+    link: /fundamentals/04-indexing
+  - title: 03 · Concurrency
+    details: Use two PostgreSQL sessions to see why only one reservation succeeds.
+    link: /fundamentals/08-concurrency
+  - title: 04 · Replication
+    details: Trace an old balance to a delayed replica and choose where to read after a write.
+    link: /fundamentals/09-replication
 ---
-
-**★** = paid VIP (not open here). Free samples only on this site.
-
-Request access: [ardavanshamroshan@yahoo.com](mailto:ardavanshamroshan@yahoo.com)

@@ -4,7 +4,34 @@ description: ACID
 outline: deep
 ---
 
-# 02 — ACID <span class="ch-status ch-status--done">Done</span>
+# ACID and transactions
+
+## Run the transfer
+
+In a fresh practice session, predict the total after the debit. Then roll back, repeat both updates and commit. The temporary table disappears when you close the connection.
+
+```sql
+CREATE TEMP TABLE accounts_lab (
+    id integer PRIMARY KEY, balance integer NOT NULL CHECK (balance >= 0)
+);
+INSERT INTO accounts_lab VALUES (1, 50), (2, 20);
+BEGIN;
+UPDATE accounts_lab SET balance = balance - 10 WHERE id = 1;
+SELECT sum(balance) AS unfinished_total FROM accounts_lab;
+ROLLBACK;
+SELECT * FROM accounts_lab ORDER BY id;
+BEGIN;
+UPDATE accounts_lab SET balance = balance - 10 WHERE id = 1;
+UPDATE accounts_lab SET balance = balance + 10 WHERE id = 2;
+COMMIT;
+SELECT * FROM accounts_lab ORDER BY id;
+SELECT sum(balance) AS committed_total FROM accounts_lab;
+```
+
+The intermediate total is **60**. Rollback restores 50 and 20. A full transfer leaves 40 and 30, still totaling **70**. Try changing the credit to target a missing row. A successful statement can change zero rows, so check each update count before committing.
+
+[SQL file](https://github.com/ardavanshamroshan/database-engineering-fundumentals/blob/main/docs-site/public/labs/transfer.sql) · [Next exercise on indexing](/fundamentals/04-indexing)
+
 
 <div class="ch-meta">
   <div class="ch-meta__row"><span class="ch-meta__label">Summary</span><span class="ch-meta__value">Four transaction properties: Atomicity, Consistency, Isolation, Durability.</span></div>
