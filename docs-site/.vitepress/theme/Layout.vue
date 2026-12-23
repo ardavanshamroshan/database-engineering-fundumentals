@@ -1,9 +1,10 @@
 <script setup>
+import { readerTrail } from './breadcrumbs.mjs'
 import DefaultTheme from 'vitepress/theme'
 import { useData, withBase } from 'vitepress'
 import { computed, onMounted, onUnmounted, ref, watch, nextTick } from 'vue'
 import { header, footer, course, project } from './library.mjs'
-import { connect } from './controls.mjs'
+import { connect, syncHeading } from './controls.mjs'
 
 const { Layout } = DefaultTheme
 const { lang, page, frontmatter, isDark, site, theme } = useData()
@@ -13,7 +14,8 @@ const base = withBase('/')
 const repo = base.split('/').filter(Boolean).pop()
 const patternLesson = computed(() => repo==='system-design' && /^(?:fa\/)?design\/(?:design-patterns\.md|principles\.md|gof\/)/.test(page.value.relativePath))
 const courseUrl = computed(() => patternLesson.value ? '/designpatterns/' : withBase(fa.value ? '/fa/' : '/'))
-const courseName = computed(() => patternLesson.value ? (fa.value ? 'الگوهای طراحی' : 'Design Patterns') : (theme.value.siteTitle || site.value.title))
+const trail = computed(() => readerTrail(repo, withBase(fa.value ? '/fa/' : '/'),
+  theme.value.siteTitle || site.value.title, page.value, fa.value, theme.value.sidebar, patternLesson.value))
 const alternate = computed(() => {
   if (!site.value.locales?.fa) return ''
   const path = page.value.relativePath.replace(/^fa\//,'').replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '')
@@ -52,7 +54,7 @@ onMounted(() => {
     searchDocs: () => document.querySelector('.VPNavBarSearch button')?.click()
   })
 })
-watch(()=>page.value.relativePath,()=>nextTick(()=>{positionTabs();refreshIcon()}))
+watch(()=>page.value.relativePath,()=>nextTick(()=>{positionTabs();refreshIcon();syncHeading()}))
 onUnmounted(() => {disconnect?.();media?.removeEventListener('change',positionTabs)})
 function closeSidebar(event) {
   if (event.target.closest('.VPSidebar.open a[href]')) document.querySelector('.VPBackdrop')?.click()
@@ -111,11 +113,12 @@ async function copyMarkdown(){
           </nav>
         </Teleport>
       </div>
-      <nav class="library-crumb" aria-label="Breadcrumb"><ol>
-        <li><a href="/" target="_self">{{ fa?'کتابخانهٔ توسعه‌دهنده':'Developer library' }}</a></li>
-        <li><a :href="courseUrl" target="_self">{{ courseName }}</a></li>
-        <li aria-current="page">{{ page.title }}</li>
-      </ol></nav>
+      <div v-html="trail" />
+    </template>
+    <template #not-found>
+      <main class="missing-page"><div v-html="trail" /><h1>404</h1>
+        <a :href="courseUrl">{{ fa?'فهرست درس‌ها':'Course index' }}</a>
+      </main>
     </template>
     <template #aside-outline-before>
       <button class="reader-markdown" @click="copyMarkdown">{{ copied || (fa?'کپی مارک‌داون':'Copy as markdown') }}</button>

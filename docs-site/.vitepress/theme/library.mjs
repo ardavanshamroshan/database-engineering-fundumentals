@@ -1,3 +1,4 @@
+import { ancestry, breadcrumb } from './breadcrumbs.mjs'
 // The journal and course indexes share the same markup as Software Engineering.
 const esc = value => String(value).replaceAll('&', '&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
 const git = 'https://github.com/ardavanshamroshan'
@@ -47,6 +48,7 @@ export function home({repo='',title,description,cta,quick,sections,fa=false,abou
   const id=project(repo)
   const shared='/'+(repo?repo+'/':'')+'library/'
   return `<div class="wrap frame" data-project="${id}">
+    ${breadcrumb(repo?ancestry(repo,fa):[],repo?title:'Home',fa)}
     <section class="intro">
       <div class="intro-copy">
         <h1>${esc(title)}<span>.</span></h1>
