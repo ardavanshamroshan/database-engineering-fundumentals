@@ -3,10 +3,11 @@ const escape = text => String(text).replaceAll('&','&amp;').replaceAll('<','&lt;
 const packages = ['filament-file-explorer','pydd','pydump']
 
 export function ancestry(repo,fa) {
-  const links = [[fa?'کتابخانهٔ توسعه‌دهنده':'Developer library','/']]
+  const root=fa?'/fa/':'/'
+  const links = [[fa?'کتابخانهٔ توسعه‌دهنده':'Developer library',root]]
   if (repo) links.push(packages.includes(repo)
-    ? [fa?'بسته‌ها':'Packages','/#packages']
-    : [fa?'دوره‌ها':'Courses','/#learning'])
+    ? [fa?'بسته‌ها':'Packages',root+'#packages']
+    : [fa?'دوره‌ها':'Courses',root+'#learning'])
   return links
 }
 
@@ -30,7 +31,7 @@ export function readerTrail(repo,home,name,page,fa,sidebar,patterns) {
   if (repo==='system-design') {
     if (patterns) {
       // The standalone course index and its bilingual reader have different URLs.
-      parents.push([t('Design Patterns','الگوهای طراحی'),'/designpatterns/'])
+      parents.push([t('Design Patterns','الگوهای طراحی'),fa?'/designpatterns/fa/':'/designpatterns/'])
       if (path==='design/design-patterns') title=t('Overview','مرور کلی')
       if (path.startsWith('design/gof/') && path!=='design/gof/index') {
         add('GoF & SOLID catalog','فهرست الگوها و SOLID','design/gof/')

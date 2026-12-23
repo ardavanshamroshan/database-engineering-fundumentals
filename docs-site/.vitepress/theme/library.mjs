@@ -12,23 +12,39 @@ const projects = {
   "pydump": "pydump"
 }
 export const project = repo => projects[repo] || 'library'
+function languages(alternate,fa) {
+  const globe='<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9.25"/><ellipse cx="12" cy="12" rx="4" ry="9.25"/><path d="M3 12h18"/></svg>'
+  const tick='<svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m3 8 3.3 3.3L13 4.7"/></svg>'
+  const current=fa?'فارسی':'English'
+  const title=fa?'تغییر زبان، فارسی':'Change language, English'
+  const english='<bdi lang="en">English</bdi>', persian='<bdi lang="fa">فارسی</bdi>'
+  const selected=label=>`<span aria-current="true">${label}${tick}</span>`
+  const link=(lang,label)=>`<a href="${esc(alternate)}" target="_self" hreflang="${lang}" data-alternate>${label}</a>`
+  return `<details class="languages">
+    <summary aria-label="${title}" title="${title}">${globe}<span>${current}</span><svg class="caret" aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="m2 4 4 4 4-4"/></svg></summary>
+    <div>
+      ${fa?link('en',english):selected(english)}
+      ${!alternate?'<a target="_self" href="/fa/" hreflang="fa"><bdi lang="fa">کتابخانهٔ فارسی</bdi><span aria-hidden="true">↗</span></a>':fa?selected(persian):link('fa',persian)}
+    </div>
+  </details>`
+}
+
 export function header(repo='',langLink='',fa=false) {
   const title=fa?'کتابخانهٔ توسعه‌دهنده':'Developer library'
   const pages=[['learning','Courses','دوره‌ها'],['packages','Packages','بسته‌ها'],['docs','Guides','راهنماها']]
   return `<a class="skip" href="#topics" target="_self">${fa?'پرش به محتوا':'Skip to content'}</a>
-  <header class="mast"><nav class="wrap mast-inner" aria-label="Main navigation">
-    <a class="brand" href="/" target="_self"><img src="/${repo?repo+'/':''}library/marks/${project(repo)}.svg" width="24" height="24" alt="">${title}</a>
-    <div class="nav-links">${pages.map(([id,en,ir])=>`<a href="/#${id}" target="_self">${fa?ir:en}</a>`).join('')}</div>
+  <header class="mast"><nav class="wrap mast-inner" aria-label="${fa?'ناوبری اصلی':'Main navigation'}">
+    <a class="brand" href="${fa?'/fa/':'/'}" target="_self"><img src="/${repo?repo+'/':''}library/marks/${project(repo)}.svg" width="24" height="24" alt="">${title}</a>
+    <div class="nav-links">${pages.map(([id,en,ir])=>`<a href="${fa?'/fa/':'/'}#${id}" target="_self">${fa?ir:en}</a>`).join('')}</div>
     <div class="nav-actions">
       <button class="open-search" type="button" aria-label="${fa?'جستجو':'Search'}" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><circle cx="11.25" cy="11.25" r="6.25"/><path d="M15.66 15.66 19 19"/></svg><span class="search-text">${fa?'جستجو':'Search'}</span><kbd dir="ltr" aria-hidden="true"><span>⌘</span>K</kbd></button>
-      ${langLink?`<a class="language" target="_self" href="${esc(langLink)}" hreflang="${fa?'en':'fa'}" lang="${fa?'en':'fa'}">${fa?'English':'فارسی'}</a>`:
-        `<details class="language languages" lang="fa"><summary>فارسی</summary><div dir="rtl"><a href="/system-design/fa/" target="_self">طراحی سیستم</a><a href="/ai-skills/fa/" target="_self">مهارت‌های AI</a><a href="/pydd/fa/" target="_self">pydd</a><a href="/pydump/fa/" target="_self">pydump</a></div></details>`}
+      ${languages(langLink,fa)}
       <a class="study" href="${git}${repo?'/'+repo:''}">GitHub</a>
     </div>
   </nav></header>`
 }
 export function footer(fa=false) {
-  return `<footer class="wrap foot"><a target="_self" href="/#about">© Ardavan Shamroshan</a><a href="https://ardavanshamroshan.ir/">${fa?'نمونه‌کارها':'Portfolio'} ↗</a><button class="switch-theme">${fa?'تغییر پوسته':'Switch theme'}</button><button class="to-top">${fa?'بالای صفحه':'Back to top'} ↑</button></footer>`
+  return `<footer class="wrap foot"><a target="_self" href="${fa?'/fa/':'/'}#about">© Ardavan Shamroshan</a><a href="https://ardavanshamroshan.ir/">${fa?'نمونه‌کارها':'Portfolio'} ↗</a><button class="switch-theme">${fa?'تغییر پوسته':'Switch theme'}</button><button class="to-top">${fa?'بالای صفحه':'Back to top'} ↑</button></footer>`
 }
 function featured(fa){
   const cards=[
@@ -48,7 +64,7 @@ export function home({repo='',title,description,cta,quick,sections,fa=false,abou
   const id=project(repo)
   const shared='/'+(repo?repo+'/':'')+'library/'
   return `<div class="wrap frame" data-project="${id}">
-    ${breadcrumb(repo?ancestry(repo,fa):[],repo?title:'Home',fa)}
+    ${breadcrumb(repo?ancestry(repo,fa):[],repo?title:fa?'خانه':'Home',fa)}
     <section class="intro">
       <div class="intro-copy">
         <h1>${esc(title)}<span>.</span></h1>
@@ -57,7 +73,7 @@ export function home({repo='',title,description,cta,quick,sections,fa=false,abou
       </div>
       <div class="plate" aria-hidden="true"><img src="${shared}plates.webp" alt="" width="1536" height="1024" fetchpriority="high"></div>
     </section>
-    <nav class="launch" aria-label="Starting points">${quick.map(([name,detail,url],i)=>`<a data-tone="${repo?id:['data','systems','patterns','ai'][i]}" href="${esc(url)}" target="_self">
+    <nav class="launch" aria-label="${fa?'شروع سریع':'Starting points'}">${quick.map(([name,detail,url],i)=>`<a data-tone="${repo?id:['data','systems','patterns','ai'][i]}" href="${esc(url)}" target="_self">
       ${repo?'':`<img width="23" height="23" alt="" src="${shared}marks/${['data','systems','patterns','ai'][i]}.svg">`}
       <span>${esc(name)}</span><b>${esc(detail)}</b>
     </a>`).join('')}</nav>

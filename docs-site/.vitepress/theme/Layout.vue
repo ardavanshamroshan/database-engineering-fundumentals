@@ -13,7 +13,7 @@ const isHome = computed(() => frontmatter.value.layout === 'home')
 const base = withBase('/')
 const repo = base.split('/').filter(Boolean).pop()
 const patternLesson = computed(() => repo==='system-design' && /^(?:fa\/)?design\/(?:design-patterns\.md|principles\.md|gof\/)/.test(page.value.relativePath))
-const courseUrl = computed(() => patternLesson.value ? '/designpatterns/' : withBase(fa.value ? '/fa/' : '/'))
+const courseUrl = computed(() => patternLesson.value ? (fa.value?'/designpatterns/fa/':'/designpatterns/') : withBase(fa.value ? '/fa/' : '/'))
 const trail = computed(() => readerTrail(repo, withBase(fa.value ? '/fa/' : '/'),
   theme.value.siteTitle || site.value.title, page.value, fa.value, theme.value.sidebar, patternLesson.value))
 const alternate = computed(() => {
@@ -92,9 +92,9 @@ async function copyMarkdown(){
     </template>
     <template #nav-bar-content-before>
       <nav class="VPNavBarMenu library-links" aria-label="Developer library">
-        <a class="VPNavBarMenuLink" href="/#learning" target="_self">{{ fa?'دوره‌ها':'Courses' }}</a>
-        <a class="VPNavBarMenuLink" href="/#packages" target="_self">{{ fa?'بسته‌ها':'Packages' }}</a>
-        <a class="VPNavBarMenuLink" href="/#docs" target="_self">{{ fa?'راهنماها':'Guides' }}</a>
+        <a class="VPNavBarMenuLink" :href="(fa?'/fa/':'/')+'#learning'" target="_self">{{ fa?'دوره‌ها':'Courses' }}</a>
+        <a class="VPNavBarMenuLink" :href="(fa?'/fa/':'/')+'#packages'" target="_self">{{ fa?'بسته‌ها':'Packages' }}</a>
+        <a class="VPNavBarMenuLink" :href="(fa?'/fa/':'/')+'#docs'" target="_self">{{ fa?'راهنماها':'Guides' }}</a>
         <a class="VPNavBarMenuLink" :href="'https://github.com/ardavanshamroshan/'+repo">GitHub</a>
       </nav>
     </template>
