@@ -27,6 +27,7 @@ export default defineConfig({
   },
 
   head: [
+    ['link', { rel: 'stylesheet', href: `${base}library/reader-theme.css` }],
     ['link', { rel: 'stylesheet', href: `${base}library/library.css` }],
     ['link', { rel: 'icon', href: `${base}images/logo-mark.svg` }],
     ['meta', { name: 'theme-color', content: '#ba3021' }],

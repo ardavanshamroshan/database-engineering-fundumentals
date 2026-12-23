@@ -1,35 +1,27 @@
-:root,:root.dark {
-  --vp-nav-height:var(--bar);--vp-font-family-base:var(--text);--vp-c-bg:var(--paper);
-  --vp-c-bg-alt:var(--wash);--vp-c-divider:var(--line);--vp-c-text-1:var(--ink);
-  --vp-c-text-2:var(--muted);--vp-c-brand-1:var(--accent);--vp-c-brand-2:var(--accent);
-  --vp-c-brand-3:var(--spot);--vp-c-brand-soft:var(--tint);--vp-sidebar-bg-color:var(--paper);
-  --vp-sidebar-width:286px;--vp-layout-max-width:1440px
-}
-.VPNav,.VPFooter,.VPHome .VPHero,.VPHome .VPFeatures{display:none!important}
-.VPHome{margin:0!important;padding:0!important}
-.VPContent.is-home{padding-top:var(--bar)!important}
-.VPHome .vp-doc:empty{display:none}
-.VPLocalNav{top:var(--bar)!important}
-.VPSidebar .curtain{background:var(--paper)}
-.VPSidebarItem .item{border-radius:5px}
-.VPSidebarItem.is-link>.item:hover,.VPSidebarItem.is-active>.item{background:var(--tint)}
-.VPSidebarItem .link{padding-inline:8px}
-.VPSidebarItem .link .text{font-size:14px;font-weight:470}
-.VPSidebarItem.is-active>.item .text{font-weight:620}
-.reader-back{display:inline-block;margin-bottom:24px;color:var(--accent);font-size:14px;font-weight:580}
-.vp-doc h1{font-size:clamp(30px,3vw,42px);line-height:1.2;letter-spacing:-.048em}
-.vp-doc h2{letter-spacing:-.035em;font-size:26px}
-.vp-doc p,.vp-doc li{line-height:1.8}
-.vp-doc pre,.vp-doc code,.vp-doc [class*="language-"]{direction:ltr;text-align:left}
-.vp-doc table{display:block;max-width:100%;overflow:auto}
-.vp-doc img{border-radius:8px}
-.vp-doc,.VPDoc .content{min-width:0;overflow-wrap:anywhere}
-[dir=rtl] .vp-doc :is(h1,h2,h3){line-height:1.65;letter-spacing:0}
-[dir=rtl] .vp-doc :is(p,li){line-height:2}
-@media(min-width:960px){.VPSidebar{padding-top:calc(var(--bar) + 10px)!important;border-inline-end:1px solid var(--line)}}
-@media(max-width:959px){.VPContent.has-sidebar{padding-top:var(--bar)!important}.VPLocalNav{z-index:25!important}}
-[dir=rtl] .vp-doc .header-anchor{left:auto;right:-.82em;margin:0;padding:0}
-@media(max-width:640px){
-  [dir=rtl] .vp-doc .header-anchor{right:-.64em;font-size:.8em}
-  [dir=rtl] .vp-doc [class*="language-"]{margin-inline:0;border-radius:6px}
-}
+/* VitePress renders the article view, while the journal owns the overview. */
+.Layout.journal-page :is(.VPNav,.VPFooter,.VPLocalNav,.VPHero,.VPFeatures,.VPSkipLink){display:none!important}
+.journal-page .VPHome,.journal-page .VPContent.is-home{padding:0!important;margin:0!important}
+.journal-page .journal{letter-spacing:normal;text-align:start}
+.journal-page .journal .wrap{max-width:none}
+.journal-page .journal .mast{position:static}
+.journal-page .journal .intro h1{font-family:inherit}
+.journal-page .journal .topic-copy h3{line-height:1.2}
+
+.Layout .VPNavBarSocialLinks,.Layout .VPNavBarExtra{display:none!important}
+.Layout .VPNavBar .VPNavBarAppearance{margin-inline-end:10px}
+.Layout .VPContent .vp-doc{overflow-wrap:anywhere}
+.Layout .VPDoc .content{min-width:0}
+.Layout .vp-doc table{display:block;max-width:100%;overflow:auto}
+.Layout .vp-doc pre,.Layout .vp-doc code,.Layout .vp-doc [class*="language-"]{direction:ltr;text-align:left}
+.Layout .vp-doc pre{overflow:auto}
+.Layout .VPDoc .library-crumb ol{margin:0}
+.Layout .VPDoc .library-crumb li{line-height:1.6}
+@media(min-width:960px){.Layout .lang-tabs{border-bottom:1px solid var(--reader-rule)}}
+@media(max-width:959px){.Layout .lang-tabs{display:none}}
+@media(max-width:370px){.Layout .reader-doc-controls .reader-track{font-size:11px}}
+
+.Layout .VPNavBar .VPNavBarMenu:not(.library-links){display:none}
+.Layout .VPNavBar .library-links{pointer-events:auto;display:flex}
+.Layout .VPNavBar .library-links a{display:inline-flex;align-items:center}
+@media(max-width:959px){.Layout .VPNavBar .library-links{display:none}}
+@media(min-width:960px){.Layout .VPNavBar .VPNavBarTitle.has-sidebar .title{border-bottom-color:transparent}}
