@@ -1,6 +1,6 @@
 <script setup>
 import { readerTrail } from './breadcrumbs.mjs'
-import DefaultTheme from 'vitepress/theme'
+import DefaultTheme from 'vitepress/theme-without-fonts'
 import { useData, withBase } from 'vitepress'
 import { computed, onMounted, onUnmounted, ref, watch, nextTick } from 'vue'
 import { navigation, header, footer, course, project } from './library.mjs'

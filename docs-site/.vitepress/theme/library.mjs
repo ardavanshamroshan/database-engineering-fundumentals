@@ -45,7 +45,7 @@ export function navigation(fa=false,reader='') {
     <summary class="${linkClass}">${fa?'کاوش':'Explore'}<svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="m2 4 4 4 4-4"/></svg></summary>
     <div class="explore-panel">${groups.map(({tab,items})=>`<div>
       <p>${esc(tab)} ${badge(items.length,fa)}</p>
-      ${items.map(([name,,,url])=>`<a href="${esc(url)}" target="_self"><img width="17" height="17" src="/library/marks/${project(url.split('/')[1])}.svg" alt=""><bdi>${esc(name)}</bdi></a>`).join('')}
+      ${items.map(([name,,,url])=>`<a href="${esc(url)}" target="_self"><img loading="lazy" decoding="async" width="17" height="17" src="/library/marks/${project(url.split('/')[1])}.svg" alt=""><bdi>${esc(name)}</bdi></a>`).join('')}
     </div>`).join('')}</div>
   </details>
   <a class="${linkClass}" href="/system-design${root}interview/" target="_self">${fa?'پرسش‌های مصاحبه':'Interview Q&A'}</a>
@@ -77,7 +77,9 @@ function featured(fa){
   ]
   return `<section class="featured" aria-labelledby="features-title"><h2 class="section-label" id="features-title"><span class="section-dot" aria-hidden="true"></span>${fa?'درس‌های منتخب':'Featured lessons'} ${badge(cards.length,fa)}</h2>
   <div class="feature-grid">${cards.map(([img,category,name,text,url,ir,heading,excerpt])=>`<article class="feature" data-tone="${project(url.split('/')[1])}"><a target="_self" href="${fa?url.replace(/^(\/(?:system-design|ai-skills))\//,'$1/fa/'):url}">
-    <img class="cover" src="/library/${img}.webp" width="960" height="484" loading="lazy" decoding="async" alt="">
+    <img class="cover" src="/library/${img}.webp" width="960" height="480"
+      srcset="/assets/lessons/${img}-240.webp 240w, /assets/lessons/${img}-432.webp 432w, /assets/lessons/${img}-768.webp 768w, /library/${img}.webp 960w"
+      sizes="(max-width:760px) 30vw, (max-width:1152px) 33vw, 384px" loading="lazy" decoding="async" alt="">
     <div class="card-copy"><span class="category">${fa?ir:category}</span><h3>${fa?heading:name}</h3>
     <p>${fa?excerpt:text}</p><span class="read">${fa?'مطالعهٔ درس':'Read lesson'}</span></div></a></article>`).join('')}</div></section>`
 }
@@ -96,7 +98,10 @@ export function home({repo='',title,description,cta,quick,sections,fa=false,abou
         <p>${esc(description)}</p>
         <a class="browse" target="_self" href="${esc(cta[1])}">${esc(cta[0])}</a>
       </div>
-      <div class="plate" aria-hidden="true"><img src="${shared}plates.webp" alt="" width="1536" height="1024" fetchpriority="high"></div>
+      <div class="plate" aria-hidden="true"><img src="/assets/plates/${id}-512.webp"
+        srcset="/assets/plates/${id}-240.webp 240w, /assets/plates/${id}-512.webp 512w"
+        sizes="(max-width:580px) 30vw, (max-width:760px) 195px, clamp(220px,22vw,274px)"
+        alt="" width="512" height="340" fetchpriority="high" decoding="async"></div>
     </section>
     <nav class="launch" aria-label="${fa?'شروع سریع':'Starting points'}">${quick.map(([name,detail,url],i)=>`<a data-tone="${repo?id:['data','systems','patterns','ai'][i]}" href="${esc(url)}" target="_self">
       ${repo?'':`<img width="23" height="23" alt="" src="${shared}marks/${['data','systems','patterns','ai'][i]}.svg">`}

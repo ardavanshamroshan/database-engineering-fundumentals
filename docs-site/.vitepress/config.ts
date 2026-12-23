@@ -8,6 +8,8 @@ const sidebar = free.paths.slice(1).map((link, i) => ({ text: titles[i], link })
 const nav = [{ text: 'Free labs', link: '/fundamentals/' }, { text: 'GitHub', link: repo }]
 
 export default defineConfig({
+  // Only load the lesson the reader opens, even when the sidebar is long.
+  router: { prefetchLinks: false },
   lang: 'en-US',
   title: 'Database Engineering',
   description: 'Run PostgreSQL labs on transactions, indexes, concurrency and replication.',
@@ -27,9 +29,7 @@ export default defineConfig({
   },
 
   head: [
-    ['link', { rel: 'stylesheet', href: `${base}library/reader-theme.css?v=answers` }],
-    ['link', { rel: 'stylesheet', href: `${base}library/library.css?v=compact` }],
-    ['link', { rel: 'stylesheet', href: `${base}library/compact.css?v=directory` }],
+    ['link', { rel: 'stylesheet', href: `${base}library/site.min.css?v=fast1` }],
     ['link', { rel: 'icon', href: `${base}library/marks/data-32.png`, sizes:'32x32', type:'image/png' }],
     ['link', { rel: 'icon', href: `${base}library/marks/data.svg`, sizes:'any', type:'image/svg+xml' }],
     ['link', { rel: 'apple-touch-icon', href: `${base}library/marks/data-180.png` }],
