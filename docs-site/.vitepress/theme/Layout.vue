@@ -3,7 +3,7 @@ import { readerTrail } from './breadcrumbs.mjs'
 import DefaultTheme from 'vitepress/theme'
 import { useData, withBase } from 'vitepress'
 import { computed, onMounted, onUnmounted, ref, watch, nextTick } from 'vue'
-import { header, footer, course, project } from './library.mjs'
+import { navigation, header, footer, course, project } from './library.mjs'
 import { connect, syncHeading } from './controls.mjs'
 
 const { Layout } = DefaultTheme
@@ -91,12 +91,7 @@ async function copyMarkdown(){
       </div>
     </template>
     <template #nav-bar-content-before>
-      <nav class="VPNavBarMenu library-links" aria-label="Developer library">
-        <a class="VPNavBarMenuLink" :href="(fa?'/fa/':'/')+'#learning'" target="_self">{{ fa?'دوره‌ها':'Courses' }}</a>
-        <a class="VPNavBarMenuLink" :href="(fa?'/fa/':'/')+'#packages'" target="_self">{{ fa?'بسته‌ها':'Packages' }}</a>
-        <a class="VPNavBarMenuLink" :href="(fa?'/fa/':'/')+'#docs'" target="_self">{{ fa?'راهنماها':'Guides' }}</a>
-        <a class="VPNavBarMenuLink" :href="'https://github.com/ardavanshamroshan/'+repo">GitHub</a>
-      </nav>
+      <nav class="VPNavBarMenu library-links" :aria-label="fa?'کتابخانهٔ توسعه‌دهنده':'Developer library'" v-html="navigation(fa,repo)" />
     </template>
     <template #nav-bar-content-after>
       <a class="reader-study-link" :href="courseUrl" target="_self">{{ fa?'فهرست درس‌ها':'Course index' }}</a>

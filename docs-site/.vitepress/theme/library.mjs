@@ -1,3 +1,5 @@
+import directory from './directory.json' with { type: 'json' }
+import { persian } from './persian.mjs'
 import { ancestry, breadcrumb } from './breadcrumbs.mjs'
 // The journal and course indexes share the same markup as Software Engineering.
 const esc = value => String(value).replaceAll('&', '&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
@@ -29,13 +31,34 @@ function languages(alternate,fa) {
   </details>`
 }
 
+function badge(count,fa) {
+  return `<span class="item-count">${count.toLocaleString(fa?'fa-IR':'en-US')}</span>`
+}
+
+// The menu links directly to the sites in the catalog, independently of local filters.
+export function navigation(fa=false,reader='') {
+  const root=fa?'/fa/':'/'
+  const catalog=fa?persian(directory,''):directory
+  const groups=catalog.sections.filter(s=>['learning','packages'].includes(s.id))
+  const linkClass=reader?'VPNavBarMenuLink':'site-link'
+  return `<details class="explore-menu">
+    <summary class="${linkClass}">${fa?'کاوش':'Explore'}<svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="m2 4 4 4 4-4"/></svg></summary>
+    <div class="explore-panel">${groups.map(({tab,items})=>`<div>
+      <p>${esc(tab)} ${badge(items.length,fa)}</p>
+      ${items.map(([name,,,url])=>`<a href="${esc(url)}" target="_self"><img width="17" height="17" src="/library/marks/${project(url.split('/')[1])}.svg" alt=""><bdi>${esc(name)}</bdi></a>`).join('')}
+    </div>`).join('')}</div>
+  </details>
+  <a class="${linkClass}" href="/system-design${root}interview/" target="_self">${fa?'پرسش‌های مصاحبه':'Interview Q&A'}</a>
+  <a class="${linkClass}" href="${root}#about" target="_self">${fa?'دربارهٔ من':'About'}</a>
+  ${reader?`<a class="${linkClass}" href="${git}/${reader}">GitHub</a>`:''}`
+}
+
 export function header(repo='',langLink='',fa=false) {
   const title=fa?'کتابخانهٔ توسعه‌دهنده':'Developer library'
-  const pages=[['learning','Courses','دوره‌ها'],['packages','Packages','بسته‌ها'],['docs','Guides','راهنماها']]
   return `<a class="skip" href="#topics" target="_self">${fa?'پرش به محتوا':'Skip to content'}</a>
   <header class="mast"><nav class="wrap mast-inner" aria-label="${fa?'ناوبری اصلی':'Main navigation'}">
     <a class="brand" href="${fa?'/fa/':'/'}" target="_self"><img src="/${repo?repo+'/':''}library/marks/${project(repo)}.svg" width="24" height="24" alt="">${title}</a>
-    <div class="nav-links">${pages.map(([id,en,ir])=>`<a href="${fa?'/fa/':'/'}#${id}" target="_self">${fa?ir:en}</a>`).join('')}</div>
+    <div class="nav-links">${navigation(fa)}</div>
     <div class="nav-actions">
       <button class="open-search" type="button" aria-label="${fa?'جستجو':'Search'}" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><circle cx="11.25" cy="11.25" r="6.25"/><path d="M15.66 15.66 19 19"/></svg><span class="search-text">${fa?'جستجو':'Search'}</span><kbd dir="ltr" aria-hidden="true"><span>⌘</span>K</kbd></button>
       ${languages(langLink,fa)}
@@ -48,11 +71,11 @@ export function footer(fa=false) {
 }
 function featured(fa){
   const cards=[
-    ['transactions','Database Engineering','Trace a transfer','Roll back a debit and check both balances.','/database-engineering-fundumentals/fundamentals/02-acid','مهندسی پایگاه داده','انتقال وجه','موجودی دو حساب را بعد از بازگردانی تراکنش بررسی کنید.'],
-    ['outbox','System Design','Retry a notification','Reproduce a duplicate delivery with Python and SQLite.','/system-design/labs/notification','طراحی سیستم','ارسال دوبارهٔ یک پیام','ارسال تکراری یک پیام را با پایتون و SQLite آزمایش کنید.'],
-    ['refactoring','AI Skills','Review a Laravel change','Find repeated queries in a pull request with Laravel Quality.','/ai-skills/skills/laravel-quality','مهارت‌های AI','بازبینی کد لاراول','با Laravel Quality کوئری‌های تکراری را پیدا کنید.']
+    ['btree','Database Engineering','Find 40 unpaid invoices','Compare PostgreSQL query plans before and after adding a partial index.','/database-engineering-fundumentals/fundamentals/04-indexing','مهندسی پایگاه داده','۴۰ فاکتور پرداخت‌نشده','برنامهٔ اجرای پرس‌وجو در PostgreSQL را پیش و پس از افزودن ایندکس جزئی مقایسه کنید.'],
+    ['modules','System Design','When to split a monolith','Learn which changes justify moving a module into a separate service.','/system-design/design/architecture-styles','طراحی سیستم','چه زمانی یک سرویس را جدا کنیم؟','بررسی کنید چه تغییراتی جداسازی یک ماژول از برنامهٔ یکپارچه را توجیه می‌کند.'],
+    ['channels','AI Skills','From mockup to working UI','Turn a reference design into code and check the result on desktop and mobile.','/ai-skills/workflows/ui-pipeline','مهارت‌های AI','از طرح تا رابط کاربری','طرح مرجع را به کد تبدیل کنید و نتیجه را روی رایانه و موبایل بررسی کنید.']
   ]
-  return `<section class="featured" aria-labelledby="features-title"><h2 class="section-label" id="features-title"><span class="section-dot" aria-hidden="true"></span>${fa?'درس‌های منتخب':'Featured lessons'}</h2>
+  return `<section class="featured" aria-labelledby="features-title"><h2 class="section-label" id="features-title"><span class="section-dot" aria-hidden="true"></span>${fa?'درس‌های منتخب':'Featured lessons'} ${badge(cards.length,fa)}</h2>
   <div class="feature-grid">${cards.map(([img,category,name,text,url,ir,heading,excerpt])=>`<article class="feature" data-tone="${project(url.split('/')[1])}"><a target="_self" href="${fa?url.replace(/^(\/(?:system-design|ai-skills))\//,'$1/fa/'):url}">
     <img class="cover" src="/library/${img}.webp" width="960" height="484" loading="lazy" decoding="async" alt="">
     <div class="card-copy"><span class="category">${fa?ir:category}</span><h3>${fa?heading:name}</h3>
@@ -60,6 +83,8 @@ function featured(fa){
 }
 export function home({repo='',title,description,cta,quick,sections,fa=false,about='',heading}) {
   const all=fa?'همهٔ موضوعات':'All topics'
+  const total=sections.reduce((sum,s)=>sum+s.items.length,0)
+  const filterButton=(id,label,count)=>`<button type="button" data-filter="${id}" aria-pressed="${id==='all'}" aria-controls="topics"><span class="filter-label">${esc(label)}</span> ${badge(count,fa)}</button>`
   let n=0
   const id=project(repo)
   const shared='/'+(repo?repo+'/':'')+'library/'
@@ -78,17 +103,24 @@ export function home({repo='',title,description,cta,quick,sections,fa=false,abou
       <span>${esc(name)}</span><b>${esc(detail)}</b>
     </a>`).join('')}</nav>
     <div class="filters" role="group" aria-label="${all}">
-      <button type="button" data-filter="all" aria-pressed="true">${all}</button>
-      ${sections.map(s=>`<button type="button" data-filter="${s.id}" aria-pressed="false">${esc(s.tab)}</button>`).join('')}
+      ${filterButton('all',all,total)}
+      ${sections.map(s=>filterButton(s.id,s.tab,s.items.length)).join('')}
     </div>
+    ${repo?'':featured(fa)}
     <section class="archive" id="topics" aria-labelledby="archive-title">
-      <div class="archive-head"><h2 id="archive-title">${esc(heading||(fa?'فهرست درس‌ها':'Course lessons'))}</h2><span>${fa?'به ترتیب مطالعه':'In reading order'} <b aria-hidden="true">↓</b></span></div>
-      <ol class="topics">${sections.map(({id,items})=>items.map(([name,text,tag,url,code],i)=>`<li${i===0?' id="'+id+'"':''} data-group="${id}" data-tone="${repo?project(repo):project(url.split('/')[1])}"><a target="_self" href="${esc(url)}">
-        <span class="sequence">${String(++n).padStart(2,'0')}</span><div class="topic-copy"${!i&&id==='learning'?' id="free"':''}><h3>${esc(name)}</h3>
-        <p>${esc(text)}</p>${code?`<code>${esc(code)}</code>`:''}</div><span class="group-name">${esc(tag)}</span>
-        <span class="row-arrow" aria-hidden="true"></span></a></li>`).join('')).join('')}</ol>
+      <div class="archive-head">
+        <h2 aria-live="polite"><span id="archive-title">${esc(heading||(fa?'فهرست درس‌ها':'Course lessons'))}</span> ${badge(total,fa)}</h2>
+        <span>${fa?'به ترتیب مطالعه':'In reading order'} <b aria-hidden="true">↓</b></span>
+      </div>
+      ${sections.map(({id,name,tab,items})=>`<section class="topic-group" id="${id}" aria-label="${esc(name||tab)}">
+        <p class="section-label"><span class="section-dot" aria-hidden="true"></span>${esc(name||tab)} ${badge(items.length,fa)}</p>
+        <ol class="topics" start="${n+1}">${items.map(([name,text,tag,url,code],i)=>`<li data-group="${id}" data-tone="${repo?project(repo):project(url.split('/')[1])}"><a target="_self" href="${esc(url)}">
+          <span class="sequence">${String(++n).padStart(2,'0')}</span><div class="topic-copy"${!i&&id==='learning'?' id="free"':''}><h3>${esc(name)}</h3>
+          <p>${esc(text)}</p>${code?`<code>${esc(code)}</code>`:''}</div><span class="group-name">${esc(tag)}</span>
+          <span class="row-arrow" aria-hidden="true"></span></a></li>`).join('')}</ol>
+      </section>`).join('')}
     </section>
-    ${featured(fa)}${about}
+    ${repo?featured(fa):''}${about}
   </div>`
 }
 
