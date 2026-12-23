@@ -1,12 +1,22 @@
 // The journal and course indexes share the same markup as Software Engineering.
 const esc = value => String(value).replaceAll('&', '&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
 const git = 'https://github.com/ardavanshamroshan'
+const projects = {
+  "system-design": "systems",
+  "database-engineering-fundumentals": "data",
+  "designpatterns": "patterns",
+  "ai-skills": "ai",
+  "filament-file-explorer": "filament",
+  "pydd": "pydd",
+  "pydump": "pydump"
+}
+export const project = repo => projects[repo] || 'library'
 export function header(repo='',langLink='',fa=false) {
   const title=fa?'کتابخانهٔ توسعه‌دهنده':'Developer library'
   const pages=[['learning','Courses','دوره‌ها'],['packages','Packages','بسته‌ها'],['docs','Guides','راهنماها']]
   return `<a class="skip" href="#topics" target="_self">${fa?'پرش به محتوا':'Skip to content'}</a>
   <header class="mast"><nav class="wrap mast-inner" aria-label="Main navigation">
-    <a class="brand" href="/" target="_self"><img src="/library/docs-mark.svg" width="24" height="24" alt="">${title}</a>
+    <a class="brand" href="/" target="_self"><img src="/${repo?repo+'/':''}library/marks/${project(repo)}.svg" width="24" height="24" alt="">${title}</a>
     <div class="nav-links">${pages.map(([id,en,ir])=>`<a href="/#${id}" target="_self">${fa?ir:en}</a>`).join('')}</div>
     <div class="nav-actions">
       <button class="open-search" type="button" aria-label="Search" aria-haspopup="dialog"><span class="lens" aria-hidden="true"></span><span class="search-text">${fa?'جستجو':'Search'}</span></button>
@@ -31,12 +41,24 @@ function featured(fa){
     <div class="card-copy"><span class="category">${fa?ir:category}</span><h3>${fa?heading:name}</h3>
     <p>${fa?excerpt:text}</p><span class="read">${fa?'مطالعهٔ درس':'Read lesson'} <b aria-hidden="true">↗</b></span></div></a></article>`).join('')}</div></section>`
 }
-export function home({title,description,cta,quick,sections,fa=false,about='',heading}) {
+export function home({repo='',title,description,cta,quick,sections,fa=false,about='',heading}) {
   const all=fa?'همهٔ موضوعات':'All topics'
   let n=0
-  return `<div class="wrap frame">
-    <section class="intro"><div><h1>${esc(title)}<span>.</span></h1><p>${esc(description)}</p></div><a class="browse" target="_self" href="${esc(cta[1])}">${esc(cta[0])} <span aria-hidden="true">→</span></a></section>
-    <nav class="launch" aria-label="Starting points">${quick.map(([name,detail,url])=>`<a href="${esc(url)}" target="_self"><span>${esc(name)}</span><b>${esc(detail)}</b></a>`).join('')}</nav>
+  const id=project(repo)
+  const shared='/'+(repo?repo+'/':'')+'library/'
+  return `<div class="wrap frame" data-project="${id}">
+    <section class="intro">
+      <div class="intro-copy">
+        <h1>${esc(title)}<span>.</span></h1>
+        <p>${esc(description)}</p>
+        <a class="browse" target="_self" href="${esc(cta[1])}">${esc(cta[0])} <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="plate" aria-hidden="true"><img src="${shared}plates.webp" alt="" width="1536" height="1024" fetchpriority="high"></div>
+    </section>
+    <nav class="launch" aria-label="Starting points">${quick.map(([name,detail,url],i)=>`<a href="${esc(url)}" target="_self">
+      ${repo?'':`<img width="23" height="23" alt="" src="${shared}marks/${['data','systems','patterns','ai'][i]}.svg">`}
+      <span>${esc(name)}</span><b>${esc(detail)}</b>
+    </a>`).join('')}</nav>
     <div class="filters" role="group" aria-label="${all}">
       <button type="button" data-filter="all" aria-pressed="true">${all}</button>
       ${sections.map(s=>`<button type="button" data-filter="${s.id}" aria-pressed="false">${esc(s.tab)}</button>`).join('')}
@@ -63,5 +85,5 @@ export function course(front,base,fa) {
   })
   if(offset!==items.length) throw Error('Every lesson must belong to a group')
   const quick=front.shortcuts.map(([a,b,url,icon])=>[a,b,path(url),icon])
-  return home({title:f.name,description:f.tagline,cta:[f.actions[0].text,path(f.actions[0].link)],quick,sections,fa})
+  return home({repo:base.split('/').filter(Boolean).pop(),title:f.name,description:f.tagline,cta:[f.actions[0].text,path(f.actions[0].link)],quick,sections,fa})
 }

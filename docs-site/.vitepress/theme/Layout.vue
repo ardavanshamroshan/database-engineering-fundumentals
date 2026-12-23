@@ -2,7 +2,7 @@
 import DefaultTheme from 'vitepress/theme'
 import { useData, withBase } from 'vitepress'
 import { computed, onMounted, onUnmounted, ref, watch, nextTick } from 'vue'
-import { header, footer, course } from './library.mjs'
+import { header, footer, course, project } from './library.mjs'
 import { connect } from './controls.mjs'
 
 const { Layout } = DefaultTheme
@@ -11,19 +11,39 @@ const fa = computed(() => lang.value.startsWith('fa'))
 const isHome = computed(() => frontmatter.value.layout === 'home')
 const base = withBase('/')
 const repo = base.split('/').filter(Boolean).pop()
-const courseUrl = computed(() => withBase(fa.value ? '/fa/' : '/'))
+const patternLesson = computed(() => repo==='system-design' && /^(?:fa\/)?design\/(?:design-patterns\.md|principles\.md|gof\/)/.test(page.value.relativePath))
+const courseUrl = computed(() => patternLesson.value ? '/designpatterns/' : withBase(fa.value ? '/fa/' : '/'))
+const courseName = computed(() => patternLesson.value ? (fa.value ? 'الگوهای طراحی' : 'Design Patterns') : (theme.value.siteTitle || site.value.title))
 const alternate = computed(() => {
   if (!site.value.locales?.fa) return ''
   const path = page.value.relativePath.replace(/^fa\//,'').replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '')
   return withBase((fa.value ? '/' : '/fa/') + path)
 })
-const tracks=[['/database-engineering-fundumentals/','Data','داده'],['/system-design/','Systems','سیستم'],['/designpatterns/','Patterns','الگوها'],['/ai-skills/','AI Skills','هوش مصنوعی']]
+// Reader tabs always land inside a lesson. Patterns shares the Systems build.
+const activeTrack = computed(() => patternLesson.value ? 'patterns' : project(repo))
+const tracks = [
+  ['data', 'Data', 'داده', '/database-engineering-fundumentals/fundamentals/'],
+  ['systems', 'Systems', 'سیستم', '/system-design/labs/notification'],
+  ['patterns', 'Patterns', 'الگوها', '/system-design/design/design-patterns'],
+  ['ai', 'AI Skills', 'هوش مصنوعی', '/ai-skills/getting-started']
+]
+function lesson(path) {
+  return fa.value ? path.replace(/^\/(system-design|ai-skills)\//,'/$1/fa/') : path
+}
+function refreshIcon() {
+  const links=document.querySelectorAll('head link[rel="icon"],head link[rel="apple-touch-icon"]')
+  for(const link of links) {
+    const next=link.href.replace(/\/marks\/[a-z]+(?=-|\.)/, '/marks/'+activeTrack.value)
+    if(next!==link.href)link.href=next
+  }
+}
 const mobileTarget=ref(null)
 let disconnect,media
 function positionTabs(){
   mobileTarget.value=media?.matches && !isHome.value ? document.querySelector('.VPLocalNav .container') : null
 }
 onMounted(() => {
+  refreshIcon()
   media=window.matchMedia('(max-width:959px)')
   media.addEventListener('change',positionTabs)
   positionTabs()
@@ -32,7 +52,7 @@ onMounted(() => {
     searchDocs: () => document.querySelector('.VPNavBarSearch button')?.click()
   })
 })
-watch(()=>page.value.relativePath,()=>nextTick(positionTabs))
+watch(()=>page.value.relativePath,()=>nextTick(()=>{positionTabs();refreshIcon()}))
 onUnmounted(() => {disconnect?.();media?.removeEventListener('change',positionTabs)})
 function closeSidebar(event) {
   if (event.target.closest('.VPSidebar.open a[href]')) document.querySelector('.VPBackdrop')?.click()
@@ -60,7 +80,7 @@ async function copyMarkdown(){
 </script>
 
 <template>
-  <Layout :class="{ 'journal-page':isHome }" @click.capture="closeSidebar">
+  <Layout :class="{ 'journal-page':isHome, 'pattern-reader':patternLesson }" @click.capture="closeSidebar">
     <template #home-hero-before>
       <div class="journal">
         <div v-html="header(repo,alternate,fa)" />
@@ -77,13 +97,14 @@ async function copyMarkdown(){
       </nav>
     </template>
     <template #nav-bar-content-after>
-      <a class="reader-study-link" :href="courseUrl">{{ fa?'فهرست درس‌ها':'Course index' }}</a>
+      <a class="reader-study-link" :href="courseUrl" target="_self">{{ fa?'فهرست درس‌ها':'Course index' }}</a>
     </template>
     <template #doc-before>
       <div class="lang-tabs">
         <Teleport :disabled="!mobileTarget" :to="mobileTarget || 'body'">
           <nav class="reader-doc-controls" aria-label="Courses">
-            <a v-for="[path,en,ir] in tracks" :key="path" class="reader-track" :aria-current="base===path?'page':undefined" target="_self" :href="fa&&['/system-design/','/ai-skills/'].includes(path)?path+'fa/':path">{{ fa?ir:en }}</a>
+            <a v-for="[key,en,ir,path] in tracks" :key="key" class="reader-track"
+               :aria-current="activeTrack===key?'page':undefined" target="_self" :href="lesson(path)">{{ fa?ir:en }}</a>
             <label v-if="alternate" class="reader-edition-select">
               <select aria-label="Language" @change="choose"><option value="">{{ fa?'فارسی':'English' }}</option><option :value="alternate">{{ fa?'English':'فارسی' }}</option></select>
             </label>
@@ -92,7 +113,7 @@ async function copyMarkdown(){
       </div>
       <nav class="library-crumb" aria-label="Breadcrumb"><ol>
         <li><a href="/" target="_self">{{ fa?'کتابخانهٔ توسعه‌دهنده':'Developer library' }}</a></li>
-        <li><a :href="courseUrl">{{ theme.siteTitle || site.title }}</a></li>
+        <li><a :href="courseUrl" target="_self">{{ courseName }}</a></li>
         <li aria-current="page">{{ page.title }}</li>
       </ol></nav>
     </template>

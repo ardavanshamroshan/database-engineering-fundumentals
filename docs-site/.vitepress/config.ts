@@ -28,13 +28,16 @@ export default defineConfig({
 
   head: [
     ['link', { rel: 'stylesheet', href: `${base}library/reader-theme.css` }],
-    ['link', { rel: 'stylesheet', href: `${base}library/library.css` }],
-    ['link', { rel: 'icon', href: `${base}images/logo-mark.svg` }],
+    ['link', { rel: 'stylesheet', href: `${base}library/library.css?v=compact` }],
+    ['link', { rel: 'stylesheet', href: `${base}library/compact.css` }],
+    ['link', { rel: 'icon', href: `${base}library/marks/data-32.png`, sizes:'32x32', type:'image/png' }],
+    ['link', { rel: 'icon', href: `${base}library/marks/data.svg`, sizes:'any', type:'image/svg+xml' }],
+    ['link', { rel: 'apple-touch-icon', href: `${base}library/marks/data-180.png` }],
     ['meta', { name: 'theme-color', content: '#ba3021' }],
   ],
 
   themeConfig: {
-    logo: '/images/logo-mark.svg',
+    logo: '/library/marks/data.svg',
     siteTitle: 'Database Engineering',
     nav,
     sidebar,
