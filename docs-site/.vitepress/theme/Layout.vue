@@ -82,7 +82,7 @@ async function copyMarkdown(){
 </script>
 
 <template>
-  <Layout :class="{ 'journal-page':isHome, 'pattern-reader':patternLesson }" @click.capture="closeSidebar">
+  <Layout :data-project="activeTrack" :class="{ 'journal-page':isHome, 'pattern-reader':patternLesson }" @click.capture="closeSidebar">
     <template #home-hero-before>
       <div class="journal">
         <div v-html="header(repo,alternate,fa)" />
@@ -105,7 +105,7 @@ async function copyMarkdown(){
       <div class="lang-tabs">
         <Teleport :disabled="!mobileTarget" :to="mobileTarget || 'body'">
           <nav class="reader-doc-controls" aria-label="Courses">
-            <a v-for="[key,en,ir,path] in tracks" :key="key" class="reader-track"
+            <a v-for="[key,en,ir,path] in tracks" :key="key" class="reader-track" :data-tone="key"
                :aria-current="activeTrack===key?'page':undefined" target="_self" :href="lesson(path)">{{ fa?ir:en }}</a>
             <label v-if="alternate" class="reader-edition-select">
               <select aria-label="Language" @change="choose"><option value="">{{ fa?'فارسی':'English' }}</option><option :value="alternate">{{ fa?'English':'فارسی' }}</option></select>

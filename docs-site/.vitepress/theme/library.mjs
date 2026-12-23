@@ -20,10 +20,10 @@ export function header(repo='',langLink='',fa=false) {
     <a class="brand" href="/" target="_self"><img src="/${repo?repo+'/':''}library/marks/${project(repo)}.svg" width="24" height="24" alt="">${title}</a>
     <div class="nav-links">${pages.map(([id,en,ir])=>`<a href="/#${id}" target="_self">${fa?ir:en}</a>`).join('')}</div>
     <div class="nav-actions">
-      <button class="open-search" type="button" aria-label="Search" aria-haspopup="dialog"><span class="lens" aria-hidden="true"></span><span class="search-text">${fa?'جستجو':'Search'}</span></button>
+      <button class="open-search" type="button" aria-label="${fa?'جستجو':'Search'}" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><circle cx="11.25" cy="11.25" r="6.25"/><path d="M15.66 15.66 19 19"/></svg><span class="search-text">${fa?'جستجو':'Search'}</span><kbd dir="ltr" aria-hidden="true"><span>⌘</span>K</kbd></button>
       ${langLink?`<a class="language" target="_self" href="${esc(langLink)}" hreflang="${fa?'en':'fa'}" lang="${fa?'en':'fa'}">${fa?'English':'فارسی'}</a>`:
         `<details class="language languages" lang="fa"><summary>فارسی</summary><div dir="rtl"><a href="/system-design/fa/" target="_self">طراحی سیستم</a><a href="/ai-skills/fa/" target="_self">مهارت‌های AI</a><a href="/pydd/fa/" target="_self">pydd</a><a href="/pydump/fa/" target="_self">pydump</a></div></details>`}
-      <a class="study" href="${git}${repo?'/'+repo:''}">GitHub <span aria-hidden="true">→</span></a>
+      <a class="study" href="${git}${repo?'/'+repo:''}">GitHub</a>
     </div>
   </nav></header>`
 }
@@ -37,10 +37,10 @@ function featured(fa){
     ['refactoring','AI Skills','Review a Laravel change','Find repeated queries in a pull request with Laravel Quality.','/ai-skills/skills/laravel-quality','مهارت‌های AI','بازبینی کد لاراول','با Laravel Quality کوئری‌های تکراری را پیدا کنید.']
   ]
   return `<section class="featured" aria-labelledby="features-title"><h2 class="section-label" id="features-title"><span class="section-dot" aria-hidden="true"></span>${fa?'درس‌های منتخب':'Featured lessons'}</h2>
-  <div class="feature-grid">${cards.map(([img,category,name,text,url,ir,heading,excerpt])=>`<article class="feature"><a target="_self" href="${fa?url.replace(/^(\/(?:system-design|ai-skills))\//,'$1/fa/'):url}">
+  <div class="feature-grid">${cards.map(([img,category,name,text,url,ir,heading,excerpt])=>`<article class="feature" data-tone="${project(url.split('/')[1])}"><a target="_self" href="${fa?url.replace(/^(\/(?:system-design|ai-skills))\//,'$1/fa/'):url}">
     <img class="cover" src="/library/${img}.webp" width="960" height="484" loading="lazy" decoding="async" alt="">
     <div class="card-copy"><span class="category">${fa?ir:category}</span><h3>${fa?heading:name}</h3>
-    <p>${fa?excerpt:text}</p><span class="read">${fa?'مطالعهٔ درس':'Read lesson'} <b aria-hidden="true">↗</b></span></div></a></article>`).join('')}</div></section>`
+    <p>${fa?excerpt:text}</p><span class="read">${fa?'مطالعهٔ درس':'Read lesson'}</span></div></a></article>`).join('')}</div></section>`
 }
 export function home({repo='',title,description,cta,quick,sections,fa=false,about='',heading}) {
   const all=fa?'همهٔ موضوعات':'All topics'
@@ -53,11 +53,11 @@ export function home({repo='',title,description,cta,quick,sections,fa=false,abou
       <div class="intro-copy">
         <h1>${esc(title)}<span>.</span></h1>
         <p>${esc(description)}</p>
-        <a class="browse" target="_self" href="${esc(cta[1])}">${esc(cta[0])} <span aria-hidden="true">→</span></a>
+        <a class="browse" target="_self" href="${esc(cta[1])}">${esc(cta[0])}</a>
       </div>
       <div class="plate" aria-hidden="true"><img src="${shared}plates.webp" alt="" width="1536" height="1024" fetchpriority="high"></div>
     </section>
-    <nav class="launch" aria-label="Starting points">${quick.map(([name,detail,url],i)=>`<a href="${esc(url)}" target="_self">
+    <nav class="launch" aria-label="Starting points">${quick.map(([name,detail,url],i)=>`<a data-tone="${repo?id:['data','systems','patterns','ai'][i]}" href="${esc(url)}" target="_self">
       ${repo?'':`<img width="23" height="23" alt="" src="${shared}marks/${['data','systems','patterns','ai'][i]}.svg">`}
       <span>${esc(name)}</span><b>${esc(detail)}</b>
     </a>`).join('')}</nav>
@@ -67,10 +67,10 @@ export function home({repo='',title,description,cta,quick,sections,fa=false,abou
     </div>
     <section class="archive" id="topics" aria-labelledby="archive-title">
       <div class="archive-head"><h2 id="archive-title">${esc(heading||(fa?'فهرست درس‌ها':'Course lessons'))}</h2><span>${fa?'به ترتیب مطالعه':'In reading order'} <b aria-hidden="true">↓</b></span></div>
-      <ol class="topics">${sections.map(({id,items})=>items.map(([name,text,tag,url,code],i)=>`<li${i===0?' id="'+id+'"':''} data-group="${id}"><a target="_self" href="${esc(url)}">
+      <ol class="topics">${sections.map(({id,items})=>items.map(([name,text,tag,url,code],i)=>`<li${i===0?' id="'+id+'"':''} data-group="${id}" data-tone="${repo?project(repo):project(url.split('/')[1])}"><a target="_self" href="${esc(url)}">
         <span class="sequence">${String(++n).padStart(2,'0')}</span><div class="topic-copy"${!i&&id==='learning'?' id="free"':''}><h3>${esc(name)}</h3>
         <p>${esc(text)}</p>${code?`<code>${esc(code)}</code>`:''}</div><span class="group-name">${esc(tag)}</span>
-        <span class="row-arrow" aria-hidden="true">${fa?'↖':'↗'}</span></a></li>`).join('')).join('')}</ol>
+        <span class="row-arrow" aria-hidden="true"></span></a></li>`).join('')).join('')}</ol>
     </section>
     ${featured(fa)}${about}
   </div>`
