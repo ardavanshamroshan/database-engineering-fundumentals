@@ -27,7 +27,7 @@ export default defineConfig({
   },
 
   head: [
-    ['link', { rel: 'stylesheet', href: `${base}library/reader-theme.css` }],
+    ['link', { rel: 'stylesheet', href: `${base}library/reader-theme.css?v=answers` }],
     ['link', { rel: 'stylesheet', href: `${base}library/library.css?v=compact` }],
     ['link', { rel: 'stylesheet', href: `${base}library/compact.css?v=search` }],
     ['link', { rel: 'icon', href: `${base}library/marks/data-32.png`, sizes:'32x32', type:'image/png' }],
