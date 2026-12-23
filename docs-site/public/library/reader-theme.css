@@ -172,6 +172,7 @@ html .Layout .vp-doc details > summary {
 html .Layout .vp-doc details[open] > summary { color: var(--text-main); }
 html .Layout .vp-doc details > summary:is(:hover, :focus-visible) { color: var(--link-color); }
 .Layout .vp-doc details > summary:focus-visible { outline: 2px solid var(--link-color); outline-offset: 2px; }
+html .Layout .vp-doc details p { text-wrap: pretty; }
 html .Layout .vp-doc details > summary + :is(p,ul,ol) { margin-block-start: 4px; }
 html .Layout .vp-doc details > :last-child { margin-block-end: 0; }
 html .Layout .vp-doc details :not(pre) > code {
@@ -181,8 +182,6 @@ html .Layout .vp-doc details :not(pre) > code {
   overflow-wrap: anywhere;
 }
 [dir=rtl] .Layout .vp-doc details :not(pre) > code {
-  display: inline-block;
-  max-width: 100%;
   direction: ltr;
   unicode-bidi: isolate;
 }
