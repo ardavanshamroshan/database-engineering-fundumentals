@@ -1,8 +1,11 @@
 <script setup lang="ts">
+import CoursePath from './CoursePath.vue'
+import { useData } from 'vitepress'
 import DefaultTheme from 'vitepress/theme'
 import { withBase } from 'vitepress'
 
 const { Layout } = DefaultTheme
+const { lang } = useData()
 
 function onSidebarNavigation(event: MouseEvent) {
   if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
@@ -19,6 +22,10 @@ function onSidebarNavigation(event: MouseEvent) {
 
 <template>
   <Layout @click.capture="onSidebarNavigation">
+    <template #home-hero-before><CoursePath /></template>
+    <template #doc-before>
+      <a class="course-return" href="https://ardavanshamroshan.github.io/#learning">{{ lang.startsWith('fa') ? '→ دوره‌های رایگان' : '← Free GitHub courses' }}</a>
+    </template>
     <template #sidebar-nav-after>
       <div class="sidebar-profile">
         <a

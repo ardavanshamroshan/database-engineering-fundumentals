@@ -13,6 +13,7 @@ export default defineConfig({
   description: 'Run PostgreSQL labs on transactions, indexes, concurrency and replication.',
   base,
   outDir: '../docs',
+  appearance: 'light',
   cleanUrls: true,
   lastUpdated: true,
   ignoreDeadLinks: false,
@@ -28,7 +29,7 @@ export default defineConfig({
   head: [
     ['link', { rel: 'stylesheet', href: `${base}fonts/fonts.css` }],
     ['link', { rel: 'icon', href: `${base}images/logo-mark.svg` }],
-    ['meta', { name: 'theme-color', content: '#0d9488' }],
+    ['meta', { name: 'theme-color', content: '#ba3021' }],
   ],
 
   themeConfig: {

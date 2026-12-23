@@ -47,7 +47,7 @@ Run the [transfer](docs-site/public/labs/transfer.sql) and [indexing](docs-site/
 
 1. [ACID and PostgreSQL](docs-site/fundamentals/02-acid.md) explores what happens when a session ends without committing.
 2. [Transactions in System Design](https://ardavanshamroshan.github.io/system-design/database/transactions-acid) connects database guarantees with application behavior.
-3. The [syllabus](https://ardavanshamroshan.github.io/database-engineering-fundumentals/fundamentals/) lists the four free exercises and the topics in the complete learning path.
+3. The [syllabus](https://ardavanshamroshan.github.io/database-engineering-fundumentals/fundamentals/) lists the four free exercises.
 
 ## Preview the public site
 

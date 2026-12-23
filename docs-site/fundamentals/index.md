@@ -10,7 +10,3 @@ Each exercise ends with an observable result. Use a disposable PostgreSQL practi
 | [Read after a write](/fundamentals/09-replication) | How can a successful payment appear unpaid? |
 
 [مرور فارسی تراکنش‌ها](https://ardavanshamroshan.github.io/system-design/fa/database/transactions-acid) · [Course updates](/fundamentals/01-course-updates)
-
-## Full learning path
-
-The complete Software Engineering course also covers storage internals, B-trees, partitioning, sharding, database design, storage engines, cursors, security, encrypted computation and seven SQL and NoSQL reference sheets. [Ask about the full course](mailto:ardavanshamroshan@yahoo.com?subject=Database%20Engineering).
