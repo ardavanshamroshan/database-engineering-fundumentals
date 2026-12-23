@@ -1,3 +1,4 @@
+import { mixedText } from './bidi.mjs'
 import directory from './directory.json' with { type: 'json' }
 import { persian } from './persian.mjs'
 import { ancestry, breadcrumb } from './breadcrumbs.mjs'
@@ -67,7 +68,7 @@ export function header(repo='',langLink='',fa=false) {
   </nav></header>`
 }
 export function footer(fa=false) {
-  return `<footer class="wrap foot"><a target="_self" href="${fa?'/fa/':'/'}#about">© Ardavan Shamroshan</a><a href="https://ardavanshamroshan.ir/">${fa?'نمونه‌کارها':'Portfolio'} ↗</a><button class="switch-theme">${fa?'تغییر پوسته':'Switch theme'}</button><button class="to-top">${fa?'بالای صفحه':'Back to top'} ↑</button></footer>`
+  return `<footer class="wrap foot"><a target="_self" href="${fa?'/fa/':'/'}#about">© Ardavan Shamroshan</a><a href="https://ardavanshamroshan.ir/">${fa?'نمونه‌کارها':'Portfolio'} ${fa?'↖':'↗'}</a><button class="switch-theme">${fa?'تغییر پوسته':'Switch theme'}</button><button class="to-top">${fa?'بالای صفحه':'Back to top'} ↑</button></footer>`
 }
 function featured(fa){
   const cards=[
@@ -80,13 +81,14 @@ function featured(fa){
     <img class="cover" src="/library/${img}.webp" width="960" height="480"
       srcset="/assets/lessons/${img}-240.webp 240w, /assets/lessons/${img}-432.webp 432w, /assets/lessons/${img}-768.webp 768w, /library/${img}.webp 960w"
       sizes="(max-width:760px) 30vw, (max-width:1152px) 33vw, 384px" loading="lazy" decoding="async" alt="">
-    <div class="card-copy"><span class="category">${fa?ir:category}</span><h3>${fa?heading:name}</h3>
-    <p>${fa?excerpt:text}</p><span class="read">${fa?'مطالعهٔ درس':'Read lesson'}</span></div></a></article>`).join('')}</div></section>`
+    <div class="card-copy"><span class="category">${fa?mixedText(ir,esc):esc(category)}</span><h3>${fa?heading:name}</h3>
+    <p>${fa?mixedText(excerpt,esc):esc(text)}</p><span class="read">${fa?'مطالعهٔ درس':'Read lesson'}</span></div></a></article>`).join('')}</div></section>`
 }
 export function home({repo='',title,description,cta,quick,sections,fa=false,about='',heading}) {
+  const copy=value=>fa?mixedText(String(value),esc):esc(value)
   const all=fa?'همهٔ موضوعات':'All topics'
   const total=sections.reduce((sum,s)=>sum+s.items.length,0)
-  const filterButton=(id,label,count)=>`<button type="button" data-filter="${id}" aria-pressed="${id==='all'}" aria-controls="topics"><span class="filter-label">${esc(label)}</span> ${badge(count,fa)}</button>`
+  const filterButton=(id,label,count)=>`<button type="button" data-filter="${id}" aria-pressed="${id==='all'}" aria-controls="topics"><span class="filter-label">${copy(label)}</span> ${badge(count,fa)}</button>`
   let n=0
   const id=project(repo)
   const shared='/'+(repo?repo+'/':'')+'library/'
@@ -94,8 +96,8 @@ export function home({repo='',title,description,cta,quick,sections,fa=false,abou
     ${breadcrumb(repo?ancestry(repo,fa):[],repo?title:fa?'خانه':'Home',fa)}
     <section class="intro">
       <div class="intro-copy">
-        <h1>${esc(title)}<span>.</span></h1>
-        <p>${esc(description)}</p>
+        <h1${fa && /^[a-z]/i.test(title)?' dir="ltr"':''}>${copy(title)}<span>.</span></h1>
+        <p>${copy(description)}</p>
         <a class="browse" target="_self" href="${esc(cta[1])}">${esc(cta[0])}</a>
       </div>
       <div class="plate" aria-hidden="true"><img src="/assets/plates/${id}-512.webp"
@@ -105,7 +107,7 @@ export function home({repo='',title,description,cta,quick,sections,fa=false,abou
     </section>
     <nav class="launch" aria-label="${fa?'شروع سریع':'Starting points'}">${quick.map(([name,detail,url],i)=>`<a data-tone="${repo?id:['data','systems','patterns','ai'][i]}" href="${esc(url)}" target="_self">
       ${repo?'':`<img width="23" height="23" alt="" src="${shared}marks/${['data','systems','patterns','ai'][i]}.svg">`}
-      <span>${esc(name)}</span><b>${esc(detail)}</b>
+      <span>${copy(name)}</span><b>${copy(detail)}</b>
     </a>`).join('')}</nav>
     <div class="filters" role="group" aria-label="${all}">
       ${filterButton('all',all,total)}
@@ -118,10 +120,10 @@ export function home({repo='',title,description,cta,quick,sections,fa=false,abou
         <span>${fa?'به ترتیب مطالعه':'In reading order'} <b aria-hidden="true">↓</b></span>
       </div>
       ${sections.map(({id,name,tab,items})=>`<section class="topic-group" id="${id}" aria-label="${esc(name||tab)}">
-        <p class="section-label"><span class="section-dot" aria-hidden="true"></span>${esc(name||tab)} ${badge(items.length,fa)}</p>
+        <p class="section-label"><span class="section-dot" aria-hidden="true"></span>${copy(name||tab)} ${badge(items.length,fa)}</p>
         <ol class="topics" start="${n+1}">${items.map(([name,text,tag,url,code],i)=>`<li data-group="${id}" data-tone="${repo?project(repo):project(url.split('/')[1])}"><a target="_self" href="${esc(url)}">
-          <span class="sequence">${String(++n).padStart(2,'0')}</span><div class="topic-copy"${!i&&id==='learning'?' id="free"':''}><h3>${esc(name)}</h3>
-          <p>${esc(text)}</p>${code?`<code>${esc(code)}</code>`:''}</div><span class="group-name">${esc(tag)}</span>
+          <span class="sequence">${(++n).toLocaleString(fa?'fa-IR':'en-US',{minimumIntegerDigits:2})}</span><div class="topic-copy"${!i&&id==='learning'?' id="free"':''}><h3>${copy(name)}</h3>
+          <p>${copy(text)}</p>${code?`<code>${esc(code)}</code>`:''}</div><span class="group-name">${copy(tag)}</span>
           <span class="row-arrow" aria-hidden="true"></span></a></li>`).join('')}</ol>
       </section>`).join('')}
     </section>

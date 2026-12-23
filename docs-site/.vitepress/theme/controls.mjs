@@ -73,6 +73,7 @@ function placeholder(labels) {
 function describeSearch(panel,input,close) {
   const labels=searchLabels()
   panel.dir=labels.dir
+  input.dir='auto'
   input.placeholder=placeholder(labels)
   input.setAttribute('aria-label',labels.label)
   close.setAttribute('aria-label',labels.close)
@@ -107,6 +108,11 @@ export function setupPackageSearch() {
   const panel=document.querySelector('.md-search__inner')
   if(!panel || !toggle)return
   const input=panel.querySelector('input')
+  // Material observes keyup. Paste and mobile keyboards can commit text
+  // with only an input event. Its distinct-value check drops duplicates.
+  const refresh=()=>input.dispatchEvent(new KeyboardEvent('keyup'))
+  input.addEventListener('input',event=>{if(!event.isComposing)refresh()})
+  input.addEventListener('compositionend',refresh)
   const original=input.placeholder
   const close=document.createElement('button')
   close.type='button'
@@ -153,16 +159,19 @@ function directorySearch(){
     input.setAttribute('aria-activedescendant',item.id)
     if(scroll)item.scrollIntoView({block:'nearest'})
   }
+  const normalize=text=>text.toLowerCase().replaceAll('ي','ی').replaceAll('ك','ک')
+    .replace(/[ًٌٍَُِّْٔ]/g,'').replace(/[\s\u200c]+/g,' ').trim()
   function match() {
     results.replaceChildren()
-    const query=input.value.toLowerCase().trim()
+    const query=normalize(input.value)
     if(query)for(const entry of document.querySelectorAll('.topics li a, [data-doc-link]')){
       const slug=entry.dataset.docLink
       const extra=slug ? document.querySelector('[data-doc-panel="'+slug+'"]')?.textContent : ''
-      if(!(entry.textContent+' '+(extra||'')).toLowerCase().includes(query))continue
+      if(!normalize(entry.textContent+' '+(extra||'')).includes(query))continue
       const a=document.createElement('a')
       a.href=entry.href
       a.textContent=(entry.querySelector('h3')||entry).textContent.trim()
+      a.dir='auto'
       a.tabIndex=-1
       a.onclick=()=>box.close()
       const li=document.createElement('li')

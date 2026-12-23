@@ -29,7 +29,7 @@ export default defineConfig({
   },
 
   head: [
-    ['link', { rel: 'stylesheet', href: `${base}library/site.min.css?v=fast1` }],
+    ['link', { rel: 'stylesheet', href: `${base}library/site.min.css?v=fa2` }],
     ['link', { rel: 'icon', href: `${base}library/marks/data-32.png`, sizes:'32x32', type:'image/png' }],
     ['link', { rel: 'icon', href: `${base}library/marks/data.svg`, sizes:'any', type:'image/svg+xml' }],
     ['link', { rel: 'apple-touch-icon', href: `${base}library/marks/data-180.png` }],

@@ -9,4 +9,4 @@ Each exercise ends with an observable result. Use a disposable PostgreSQL practi
 | [Reserve the last seat](/fundamentals/08-concurrency) | What does the waiting update return? |
 | [Read after a write](/fundamentals/09-replication) | How can a successful payment appear unpaid? |
 
-[مرور فارسی تراکنش‌ها](https://ardavanshamroshan.github.io/system-design/fa/database/transactions-acid) · [Course updates](/fundamentals/01-course-updates)
+[<bdi lang="fa" dir="rtl">مرور فارسی تراکنش‌ها</bdi>](https://ardavanshamroshan.github.io/system-design/fa/database/transactions-acid) · [Course updates](/fundamentals/01-course-updates)
