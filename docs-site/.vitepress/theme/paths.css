@@ -9,6 +9,19 @@
 
 .Layout .VPNavBarSocialLinks,.Layout .VPNavBarExtra{display:none!important}
 .Layout .VPNavBar .VPNavBarAppearance{margin-inline-end:10px}
+/* Below 768px VitePress hides the label and shortcut. Center the remaining icon. */
+@media(width < 768px){
+  html[dir] .Layout .VPNavBar .VPNavBarSearch .DocSearch-Button{
+    width:44px;
+    height:var(--vp-nav-height);
+    padding:0;
+    align-items:center;
+    justify-content:center;
+    border:0;
+    background:transparent;
+  }
+  html[dir] .Layout .VPNavBar .VPNavBarSearch .DocSearch-Button:focus-visible{outline-offset:-4px}
+}
 .Layout .VPContent .vp-doc{overflow-wrap:anywhere}
 .Layout .VPDoc .content{min-width:0}
 .Layout .vp-doc table{display:block;max-width:100%;overflow:auto}
