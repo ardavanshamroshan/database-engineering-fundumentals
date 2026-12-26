@@ -1,0 +1,121 @@
+<!doctype html><html lang="fa" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مهندسی پایگاه داده — Ardavan Shamroshan</title>
+<meta name="description" content="در چهار تمرین SQL نشان می‌دهم که تراکنش‌ها، ایندکس‌ها، هم‌زمانی و تکثیر داده چه اثری بر نتیجهٔ برنامه دارند. متن تمرین‌ها انگلیسی است.">
+<link rel="icon" type="image/png" sizes="32x32" href="../library/marks/data-32.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../library/marks/data.svg">
+<link rel="apple-touch-icon" href="../library/marks/data-180.png">
+<link rel="alternate" hreflang="en" href="/database-engineering-fundumentals/">
+<link rel="alternate" hreflang="fa" href="/database-engineering-fundumentals/fa/">
+<link rel="stylesheet" href="/library/site.min.css">
+<link rel="preload" href="/library/persian.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{if(localStorage.getItem('vitepress-theme-appearance')==='dark')document.documentElement.classList.add('dark')}catch{}</script>
+<script type="module">import {connect} from '/library/controls.js';connect()</script>
+</head><body id="top"><div class="journal" dir="rtl">
+<a class="skip" href="#topics" target="_self">پرش به محتوا</a>
+  <header class="mast"><nav class="wrap mast-inner" aria-label="ناوبری اصلی">
+    <a class="brand" href="/fa/" target="_self"><img src="/database-engineering-fundumentals/library/marks/data.svg" width="24" height="24" alt="">کتابخانهٔ توسعه‌دهنده</a>
+    <div class="nav-links"><details class="explore-menu">
+    <summary class="site-link">کاوش<svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="m2 4 4 4 4-4"/></svg></summary>
+    <div class="explore-panel"><div>
+      <p>دوره‌ها <span class="item-count">۴</span></p>
+      <a href="/database-engineering-fundumentals/fa/" target="_self"><img loading="lazy" decoding="async" width="17" height="17" src="/library/marks/data.svg" alt=""><bdi>مهندسی پایگاه داده</bdi></a><a href="/system-design/fa/" target="_self"><img loading="lazy" decoding="async" width="17" height="17" src="/library/marks/systems.svg" alt=""><bdi>طراحی سیستم</bdi></a><a href="/designpatterns/fa/" target="_self"><img loading="lazy" decoding="async" width="17" height="17" src="/library/marks/patterns.svg" alt=""><bdi>الگوهای طراحی</bdi></a><a href="/ai-skills/fa/" target="_self"><img loading="lazy" decoding="async" width="17" height="17" src="/library/marks/ai.svg" alt=""><bdi>مهارت‌های هوش مصنوعی</bdi></a>
+    </div><div>
+      <p>بسته‌ها <span class="item-count">۳</span></p>
+      <a href="/filament-file-explorer/" target="_self"><img loading="lazy" decoding="async" width="17" height="17" src="/library/marks/filament.svg" alt=""><bdi>Filament File Explorer</bdi></a><a href="/pydd/fa/" target="_self"><img loading="lazy" decoding="async" width="17" height="17" src="/library/marks/pydd.svg" alt=""><bdi>pydd</bdi></a><a href="/pydump/fa/" target="_self"><img loading="lazy" decoding="async" width="17" height="17" src="/library/marks/pydump.svg" alt=""><bdi>pydump</bdi></a>
+    </div></div>
+  </details>
+  <a class="site-link" href="/system-design/fa/interview/" target="_self">پرسش‌های مصاحبه</a>
+  <a class="site-link" href="/fa/#about" target="_self">دربارهٔ من</a>
+  </div>
+    <div class="nav-actions">
+      <button class="open-search" type="button" aria-label="جستجو" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><circle cx="11.25" cy="11.25" r="6.25"/><path d="M15.66 15.66 19 19"/></svg><span class="search-text">جستجو</span><kbd dir="ltr" aria-hidden="true"><span>⌘</span>K</kbd></button>
+      <details class="languages">
+    <summary aria-label="تغییر زبان، فارسی" title="تغییر زبان، فارسی"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9.25"/><ellipse cx="12" cy="12" rx="4" ry="9.25"/><path d="M3 12h18"/></svg><span>فارسی</span><svg class="caret" aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="m2 4 4 4 4-4"/></svg></summary>
+    <div>
+      <a href="/database-engineering-fundumentals/" target="_self" hreflang="en" data-alternate><bdi lang="en">English</bdi></a>
+      <span aria-current="true"><bdi lang="fa">فارسی</bdi><svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m3 8 3.3 3.3L13 4.7"/></svg></span>
+    </div>
+  </details>
+      <a class="study" href="https://github.com/ardavanshamroshan/database-engineering-fundumentals">GitHub</a>
+    </div>
+  </nav></header>
+<main id="VPContent"><div class="wrap frame" data-project="data">
+    <nav class="path-trail" dir="rtl" aria-label="مسیر راهنما"><ol><li><a href="/fa/" target="_self"><bdi>کتابخانهٔ توسعه‌دهنده</bdi></a></li><li><a href="/fa/#learning" target="_self"><bdi>دوره‌ها</bdi></a></li><li aria-current="page"><bdi>مهندسی پایگاه داده</bdi></li></ol></nav>
+    <section class="intro">
+      <div class="intro-copy">
+        <h1>مهندسی پایگاه داده<span>.</span></h1>
+        <p>در چهار تمرین <bdi dir="ltr">SQL</bdi> نشان می‌دهم که تراکنش‌ها، ایندکس‌ها، هم‌زمانی و تکثیر داده چه اثری بر نتیجهٔ برنامه دارند. متن تمرین‌ها انگلیسی است.</p>
+        <a class="browse" target="_self" href="/database-engineering-fundumentals/fundamentals/">مشاهدهٔ سرفصل‌ها به انگلیسی</a>
+      </div>
+      <div class="plate" aria-hidden="true"><img src="/assets/plates/data-512.webp"
+        srcset="/assets/plates/data-240.webp 240w, /assets/plates/data-512.webp 512w"
+        sizes="(max-width:580px) 30vw, (max-width:760px) 195px, clamp(220px,22vw,274px)"
+        alt="" width="512" height="340" fetchpriority="high" decoding="async"></div>
+    </section>
+    <nav class="launch" aria-label="شروع سریع"><a data-tone="data" href="/database-engineering-fundumentals/fundamentals/02-acid" target="_self">
+
+      <span>تراکنش‌ها</span><b>لغو انتقال وجه</b>
+    </a><a data-tone="data" href="/database-engineering-fundumentals/fundamentals/04-indexing" target="_self">
+
+      <span>ایندکس‌ها</span><b>مقایسهٔ برنامه‌های اجرا</b>
+    </a><a data-tone="data" href="/database-engineering-fundumentals/fundamentals/08-concurrency" target="_self">
+
+      <span>هم‌زمانی</span><b>رزرو صندلی</b>
+    </a><a data-tone="data" href="https://github.com/ardavanshamroshan/database-engineering-fundumentals/tree/main/docs-site/public/labs" target="_self">
+
+      <span>فایل‌های <bdi dir="ltr">SQL</bdi></span><b>مشاهده در گیت‌هاب</b>
+    </a></nav>
+    <div class="filters" role="group" aria-label="همهٔ موضوعات">
+      <button type="button" data-filter="all" aria-pressed="true" aria-controls="topics"><span class="filter-label">همهٔ موضوعات</span> <span class="item-count">۴</span></button>
+      <button type="button" data-filter="lessons" aria-pressed="false" aria-controls="topics"><span class="filter-label">کوئری‌ها</span> <span class="item-count">۲</span></button><button type="button" data-filter="part-1" aria-pressed="false" aria-controls="topics"><span class="filter-label">هم‌زمانی</span> <span class="item-count">۱</span></button><button type="button" data-filter="part-2" aria-pressed="false" aria-controls="topics"><span class="filter-label">تکثیر داده</span> <span class="item-count">۱</span></button>
+    </div>
+
+    <section class="archive" id="topics" aria-labelledby="archive-title">
+      <div class="archive-head">
+        <h2 aria-live="polite"><span id="archive-title">تمرین‌های پایگاه داده</span> <span class="item-count">۴</span></h2>
+        <span>به ترتیب مطالعه <b aria-hidden="true">↓</b></span>
+      </div>
+      <section class="topic-group" id="lessons" aria-label="تراکنش‌ها و ایندکس‌ها">
+        <p class="section-label"><span class="section-dot" aria-hidden="true"></span>تراکنش‌ها و ایندکس‌ها <span class="item-count">۲</span></p>
+        <ol class="topics" start="1"><li data-group="lessons" data-tone="data"><a target="_self" href="/database-engineering-fundumentals/fundamentals/02-acid">
+          <span class="sequence">۰۱</span><div class="topic-copy"><h3>تراکنش‌ها</h3>
+          <p>انتقال وجه را پس از برداشت از حساب اول متوقف کنید. مجموع موجودی دو حساب را پیش‌بینی کنید و پس از لغو تراکنش آن را بسنجید.</p></div><span class="group-name">تراکنش</span>
+          <span class="row-arrow" aria-hidden="true"></span></a></li><li data-group="lessons" data-tone="data"><a target="_self" href="/database-engineering-fundumentals/fundamentals/04-indexing">
+          <span class="sequence">۰۲</span><div class="topic-copy"><h3>ایندکس‌ها</h3>
+          <p>با <bdi dir="ltr">EXPLAIN ANALYZE</bdi> برنامهٔ اجرای کوئری ۴۰ فاکتور پرداخت‌نشده را پیش و پس از افزودن ایندکس مقایسه کنید.</p></div><span class="group-name">ایندکس</span>
+          <span class="row-arrow" aria-hidden="true"></span></a></li></ol>
+      </section><section class="topic-group" id="part-1" aria-label="نوشتن هم‌زمان داده‌ها">
+        <p class="section-label"><span class="section-dot" aria-hidden="true"></span>نوشتن هم‌زمان داده‌ها <span class="item-count">۱</span></p>
+        <ol class="topics" start="3"><li data-group="part-1" data-tone="data"><a target="_self" href="/database-engineering-fundumentals/fundamentals/08-concurrency">
+          <span class="sequence">۰۳</span><div class="topic-copy"><h3>هم‌زمانی</h3>
+          <p>در دو نشست <bdi dir="ltr">PostgreSQL</bdi> برای رزرو آخرین صندلی اقدام کنید و ببینید چرا فقط یکی از درخواست‌ها موفق می‌شود.</p></div><span class="group-name">هم‌زمانی</span>
+          <span class="row-arrow" aria-hidden="true"></span></a></li></ol>
+      </section><section class="topic-group" id="part-2" aria-label="تکثیر داده">
+        <p class="section-label"><span class="section-dot" aria-hidden="true"></span>تکثیر داده <span class="item-count">۱</span></p>
+        <ol class="topics" start="4"><li data-group="part-2" data-tone="data"><a target="_self" href="/database-engineering-fundumentals/fundamentals/09-replication">
+          <span class="sequence">۰۴</span><div class="topic-copy"><h3>تکثیر داده</h3>
+          <p>بررسی کنید چرا نسخهٔ ثانویه هنوز موجودی قبلی را نشان می‌دهد و پس از ثبت تراکنش باید موجودی را از کجا بخوانید.</p></div><span class="group-name">تکثیر داده</span>
+          <span class="row-arrow" aria-hidden="true"></span></a></li></ol>
+      </section>
+    </section>
+    <section class="featured" aria-labelledby="features-title"><h2 class="section-label" id="features-title"><span class="section-dot" aria-hidden="true"></span>درس‌های منتخب <span class="item-count">۳</span></h2>
+  <div class="feature-grid"><article class="feature" data-tone="data"><a target="_self" href="/database-engineering-fundumentals/fundamentals/04-indexing">
+    <img class="cover" src="/library/btree.webp" width="960" height="480"
+      srcset="/assets/lessons/btree-240.webp 240w, /assets/lessons/btree-432.webp 432w, /assets/lessons/btree-768.webp 768w, /library/btree.webp 960w"
+      sizes="(max-width:760px) 30vw, (max-width:1152px) 33vw, 384px" loading="lazy" decoding="async" alt="">
+    <div class="card-copy"><span class="category">مهندسی پایگاه داده</span><h3>۴۰ فاکتور پرداخت‌نشده</h3>
+    <p>برنامهٔ اجرای پرس‌وجو در <bdi dir="ltr">PostgreSQL</bdi> را پیش و پس از افزودن ایندکس جزئی مقایسه کنید.</p><span class="read">مطالعهٔ درس</span></div></a></article><article class="feature" data-tone="systems"><a target="_self" href="/system-design/fa/design/architecture-styles">
+    <img class="cover" src="/library/modules.webp" width="960" height="480"
+      srcset="/assets/lessons/modules-240.webp 240w, /assets/lessons/modules-432.webp 432w, /assets/lessons/modules-768.webp 768w, /library/modules.webp 960w"
+      sizes="(max-width:760px) 30vw, (max-width:1152px) 33vw, 384px" loading="lazy" decoding="async" alt="">
+    <div class="card-copy"><span class="category">طراحی سیستم</span><h3>چه زمانی یک سرویس را جدا کنیم؟</h3>
+    <p>بررسی کنید چه تغییراتی جداسازی یک ماژول از برنامهٔ یکپارچه را توجیه می‌کند.</p><span class="read">مطالعهٔ درس</span></div></a></article><article class="feature" data-tone="ai"><a target="_self" href="/ai-skills/fa/workflows/ui-pipeline">
+    <img class="cover" src="/library/channels.webp" width="960" height="480"
+      srcset="/assets/lessons/channels-240.webp 240w, /assets/lessons/channels-432.webp 432w, /assets/lessons/channels-768.webp 768w, /library/channels.webp 960w"
+      sizes="(max-width:760px) 30vw, (max-width:1152px) 33vw, 384px" loading="lazy" decoding="async" alt="">
+    <div class="card-copy"><span class="category">مهارت‌های <bdi dir="ltr">AI</bdi></span><h3>از طرح تا رابط کاربری</h3>
+    <p>طرح مرجع را به کد تبدیل کنید و نتیجه را روی رایانه و موبایل بررسی کنید.</p><span class="read">مطالعهٔ درس</span></div></a></article></div></section>
+  </div></main>
+<footer class="wrap foot"><a target="_self" href="/fa/#about">© Ardavan Shamroshan</a><a href="https://ardavanshamroshan.ir/">نمونه‌کارها ↖</a><button class="switch-theme">تغییر پوسته</button><button class="to-top">بالای صفحه ↑</button></footer>
+</div></body></html>

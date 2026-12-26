@@ -4,7 +4,7 @@ markdownStyles: false
 intro:
   name: Database Engineering
   text: Can a transfer lose money?
-  tagline: Follow two balances through a rollback, read a query plan and watch two buyers compete for the last seat.
+  tagline: I use four SQL labs to explore transactions, indexes, concurrency and replication. Roll back a transfer and check both balances.
   actions:
     - theme: brand
       text: Start the free labs

@@ -4,9 +4,9 @@
 
 # Database Engineering Fundamentals
 
-A hands-on introduction to transactions, indexing and concurrency. Start with one question. If the application stops between a debit and a credit, what happens to the money?
+I put together four SQL labs to study how a database behaves when a transfer stops midway, a query needs an index, two buyers compete for one seat or a replica falls behind. Start with one question. If the application stops between a debit and a credit, what happens to the money?
 
-[Read the ACID lesson](https://ardavanshamroshan.github.io/database-engineering-fundumentals/fundamentals/02-acid) · [Browse the syllabus](https://ardavanshamroshan.github.io/database-engineering-fundumentals/fundamentals/) · [مرور فارسی تراکنش‌ها](https://ardavanshamroshan.github.io/system-design/fa/database/transactions-acid)
+[Read the ACID lesson](https://ardavanshamroshan.github.io/database-engineering-fundumentals/fundamentals/02-acid) · [Browse the syllabus](https://ardavanshamroshan.github.io/database-engineering-fundumentals/fundamentals/) · [مرور فارسی تراکنش‌ها](https://ardavanshamroshan.github.io/system-design/fa/database/transactions-acid) · [معرفی فارسی](README.fa.md)
 
 ## Try a rollback in two minutes
 
